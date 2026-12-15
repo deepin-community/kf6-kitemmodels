@@ -1,0 +1,26 @@
+Description: Use comparison operators supported by Qt 6.12 QHash
+Qt 6.12 removed QHash's operator== member functions. Compare the hash
+containers through the normal operators, as done upstream.
+Forwarded: not-needed
+Author: lichenggang <lichenggang@uniontech.com>
+Last-Update: 2026-12-15
+---
+diff --git a/src/core/kbihash_p.h b/src/core/kbihash_p.h
+index 3df5abd..0428b3a 100644
+--- a/src/core/kbihash_p.h
++++ b/src/core/kbihash_p.h
+@@ -359,12 +359,12 @@ public:
+ 
+     bool operator==(const KBiAssociativeContainer<LeftContainer, RightContainer> &other)
+     {
+-        return _leftToRight.operator==(other._leftToRight);
++        return _leftToRight == other._leftToRight;
+     }
+ 
+     bool operator!=(const KBiAssociativeContainer<LeftContainer, RightContainer> &other)
+     {
+-        return _leftToRight.operator!=(other._leftToRight);
++        return _leftToRight != other._leftToRight;
+     }
+ 
+     left_iterator toLeftIterator(right_iterator it) const
